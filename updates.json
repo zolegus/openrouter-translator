@@ -5,7 +5,7 @@
         {
           "version": "0.1.0",
           "update_link": "https://github.com/zolegus/openrouter-translator/releases/download/v0.1.0/openrouter_translator-0.1.0.xpi",
-          "update_hash": "sha256:REPLACE_AFTER_SIGNING",
+          "update_hash": "sha256:8da43b02d04272db5afb19e4381eb245951245900374ab4a319c9f9587b57f67",
           "applications": {
             "gecko": {
               "strict_min_version": "128.0"
