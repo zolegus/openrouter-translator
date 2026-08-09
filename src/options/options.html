@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenRouter Translator — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-head">
+        <h1>OpenRouter Translator</h1>
+        <p class="sub">
+          Select text on any page, right-click, choose <strong>Translate</strong>.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Connection</h2>
+
+        <div class="row">
+          <label for="apiKey">OpenRouter API key</label>
+          <div class="key-row">
+            <input
+              id="apiKey"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="sk-or-v1-…"
+            />
+            <button id="reveal" type="button" class="ghost">Show</button>
+          </div>
+          <p class="hint">
+            Create one at
+            <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer noopener"
+              >openrouter.ai/keys</a
+            >. Stored with <code>storage.local</code> on this device only — never through Firefox
+            Sync.
+          </p>
+        </div>
+
+        <div class="row">
+          <label for="model">Model</label>
+          <input
+            id="model"
+            type="text"
+            list="models"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="qwen/qwen3.7-flash"
+          />
+          <datalist id="models"></datalist>
+          <p class="hint">Any model id OpenRouter accepts. Faster models make the panel feel instant.</p>
+        </div>
+
+        <div class="row actions">
+          <button id="test" type="button" class="primary">Test key</button>
+          <span id="testStatus" class="status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Languages</h2>
+
+        <div class="grid">
+          <div class="row">
+            <label for="targetLang">Translate into</label>
+            <select id="targetLang"></select>
+          </div>
+
+          <div class="row">
+            <label for="fallbackLang">Secondary language</label>
+            <select id="fallbackLang"></select>
+          </div>
+        </div>
+
+        <div class="row check">
+          <input id="smartTarget" type="checkbox" />
+          <label for="smartTarget">
+            Swap automatically when the selection is already in the target language
+          </label>
+        </div>
+        <p class="hint">
+          With <em>Translate into: Japanese</em> and <em>Secondary: English</em>, selecting Japanese
+          text translates it into English instead of returning it unchanged. Only applies to
+          non-Latin target languages — too many languages share the Latin script for the guess to
+          be reliable there.
+        </p>
+
+        <div class="row">
+          <label for="sourceLang">Default source language</label>
+          <select id="sourceLang"></select>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Appearance</h2>
+        <div class="row">
+          <label for="theme">Panel theme</label>
+          <select id="theme">
+            <option value="auto">Match system</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+      </section>
+
+      <p class="footnote">
+        Selected text is sent to <code>openrouter.ai</code> to be translated, and from there to
+        whichever model provider you pick. Nothing else leaves the browser, and nothing is stored
+        beyond an in-memory cache that is cleared when the browser closes.
+      </p>
+
+      <p id="saved" class="saved" role="status" hidden>Saved</p>
+    </main>
+
+    <script src="../common/languages.js"></script>
+    <script src="../common/settings.js"></script>
+    <script src="../background/openrouter.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

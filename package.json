@@ -1,0 +1,19 @@
+{
+  "name": "openrouter-translator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Firefox / Zen extension: translate the selection with any LLM through OpenRouter.",
+  "author": "zolegus <zolegus@gmail.com>",
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'",
+    "lint": "web-ext lint --source-dir=. --self-hosted",
+    "start": "web-ext run --source-dir=. --browser-console",
+    "start:zen": "web-ext run --source-dir=. --firefox=\"${ZEN_BIN:-zen}\" --browser-console",
+    "build": "web-ext build --source-dir=. --overwrite-dest",
+    "sign": "web-ext sign --source-dir=. --channel=unlisted"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "web-ext": "^8.5.0"
+  }
+}

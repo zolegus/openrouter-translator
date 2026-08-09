@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f4f6;
+  --card: #ffffff;
+  --edge: rgba(0, 0, 0, 0.10);
+  --text: #1c1c1e;
+  --muted: #6e6e73;
+  --field: #ffffff;
+  --field-edge: rgba(0, 0, 0, 0.18);
+  --accent: #3f6fd8;
+  --accent-text: #ffffff;
+  --ok: #1f7a44;
+  --danger: #c72c22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --card: #2a2a2c;
+    --edge: rgba(255, 255, 255, 0.10);
+    --text: #f2f2f4;
+    --muted: #a1a1a6;
+    --field: #38383a;
+    --field-edge: rgba(255, 255, 255, 0.16);
+    --accent: #5b8bf0;
+    --accent-text: #10131a;
+    --ok: #5ad18a;
+    --danger: #ff7a75;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 20px 64px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14px/1.5 system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", sans-serif;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.page-head h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.card {
+  margin-bottom: 18px;
+  padding: 18px 20px 20px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.row {
+  margin-bottom: 16px;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid var(--field-edge);
+  border-radius: 8px;
+  font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.key-row {
+  display: flex;
+  gap: 8px;
+}
+
+.key-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.check input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.check label {
+  margin: 0;
+  font-weight: 400;
+}
+
+.hint {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hint a {
+  color: var(--accent);
+}
+
+code {
+  padding: 1px 5px;
+  background: var(--bg);
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--field-edge);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--muted);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+button.primary:hover {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  filter: none;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.footnote {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.saved {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  color: var(--muted);
+}
